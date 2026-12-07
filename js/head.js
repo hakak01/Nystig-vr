@@ -2,12 +2,15 @@
 // All sizes here are visual only, not medical numbers.
 import * as THREE from 'three';
 import { EYE } from './anatomy.js';
+import { lowerLid } from './lids.js';
 
 const SKIN = new THREE.MeshStandardMaterial({ color: 0xd2a084, roughness: 0.6, side: THREE.DoubleSide });
 const HALF = { x: 0.078, y: 0.112, z: 0.098 }; // head half-width, half-height, half-depth
 const N = 2 / 0.85;                             // "squircle" power: flatter face than a sphere
-const LID = EYE.radius + 0.0012;                // skin shell over the eyeball
-const SLIT = { side: 1.1, up: 0.36, down: 0.46 }; // eye opening half-angles (radians)
+const LID = EYE.radius + 0.0018;                // skin shell over the eyeball (outside the moving lid)
+// Eye opening half-angles (radians). Lower edge = lower lid from SPEC §8 (MRD1 + fissure);
+// the top is high enough for the moving upper lid (lid-mesh.js) in full up gaze.
+const SLIT = { side: 1.1, up: 0.85, down: (-lowerLid(LID) * Math.PI) / 180 };
 const EYE_DEPTH = 0.0125;                       // eye centre behind the face surface
 
 // Front surface depth of the head shape at (x, y), measured from the head centre.
@@ -127,5 +130,5 @@ export function buildHead(eyeCentres) {
   body.add(neck, gown);
   // Head yaw axis: vertical line through the midpoint between the ear canals (Medendorp 1998).
   const pivot = new THREE.Vector3(0, -0.012, centre.z + 0.004);
-  return { head, body, pivot };
+  return { head, body, pivot, skin: SKIN };
 }

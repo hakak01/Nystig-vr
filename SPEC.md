@@ -146,6 +146,12 @@ Each eye has a horizontal, vertical and torsional angle, updated every frame. Th
 | vHIT gain calculation | Area under eye-speed curve ÷ area under head-speed curve, from impulse onset until head speed returns to zero | MacDougall 2013; Anson 2016 | V |
 | Head yaw axis | Vertical axis through the point midway between the ear canals | Medendorp 1998 | V |
 | Practice impulse (buttons) | Bell-shaped (minimum-jerk) speed curve; default 15° at 180°/s peak (peak acceleration ≈3500°/s²); sliders 10–20° and 50–250°/s | Head-impulse rows above; Anson 2016 (15–20°, 150–200°/s) | S |
+| Upper lid vs vertical gaze | Upper lid follows vertical eye position 1:1 (same angle as the eye); lid saccade starts ~5 ms after the eye saccade | Becker & Fuchs 1988 | V (1:1, 5 ms) |
+| Lid position, primary gaze | MRD1 4.1–4.2 mm; vertical lid fissure 10.6 mm; horizontal fissure 32.8 mm | Eze 2013 (n = 500) | V |
+| Lid position, down gaze | MRD1 falls a further 1.0 mm in down gaze (added on top of the 1:1 rule; reached at the 30° gaze-test angle, ramped from 0 in primary gaze) | Stoller & Meyer 1994 | V (1.0 mm) / S (ramp) |
+| Blink rate | 17 per minute at rest (26 talking); random intervals | Bentivoglio 1997 (n = 150) | V (rate) / S (random timing) |
+| Blink shape | Lid closes in ~100 ms, opens in ~220 ms (total ~320 ms); every blink closes fully (owner's choice; real spontaneous blinks are often incomplete) | Nakamura 2008 (n = 11) | V (timing) / S (complete) |
+| Fixation jitter (microsaccades) | ~1 per second, both eyes together; size 0.1–0.3° (random); speed from the saccade main sequence. Display only: not in the engine, trace or gains | Engbert 2006 (rate); size: owner's starting value | V (rate) / S (size) |
 
 ## 9. Case rules from guidelines
 - **GRACE-3** (Edlow 2023):
@@ -194,6 +200,12 @@ Each eye has a horizontal, vertical and torsional angle, updated every frame. Th
 - Medendorp WP et al. J Neurophysiol 1998;79:2025–39 — head rotation axes; yaw axis near the midpoint between the ear canals (doi:10.1152/jn.1998.79.4.2025)
 - Atchison DA, Smith G. Optics of the Human Eye. Butterworth-Heinemann, 2000 — Le Grand schematic eye
 - Baloh RW et al. Neurology 1975;25:1065 — saccade main sequence
+- Becker W, Fuchs AF. J Neurophysiol 1988;60:1227–52 — lid–eye coordination during vertical gaze changes (doi:10.1152/jn.1988.60.4.1227)
+- Bentivoglio AR et al. Mov Disord 1997;12:1028–34 — spontaneous blink rate at rest, reading and talking (doi:10.1002/mds.870120629)
+- Engbert R. Prog Brain Res 2006;154:177–92 — microsaccades (doi:10.1016/S0079-6123(06)54009-9)
+- Eze UA et al. Med Princ Pract 2013;22:75–81 — normal palpebral fissure and MRD1 values (n = 500)
+- Nakamura Y et al. Nippon Ganka Gakkai Zasshi 2008;112:1059 — blink speed (closing and opening phases)
+- Stoller SH, Meyer DR. Ophthalmology 1994;101:1604–7 — upper eyelid position in down gaze, n = 50 (doi:10.1016/s0161-6420(94)31131-6)
 - Bekerman I et al. J Ophthalmol 2014;2014:503645 — variations in eyeball diameters of healthy adults
 - Dodgson NA. Proc SPIE 2004;5291:36–46 — variation and extrema of human interpupillary distance
 - Carmona S et al. Front Neurol 2016 — HINTS and truncal ataxia (PMC4976483)

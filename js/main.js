@@ -13,6 +13,9 @@ import { drawTrace, createTracePanel } from './vhit-trace.js';
 import { checkImpulse, REPORT_MIN_VEL } from './head-motion.js';
 import { createLoupe } from './loupe.js';
 import { nextZoom } from './loupe-geom.js';
+import { createLids } from './lids.js';
+import { createJitter } from './jitter.js';
+import { makeRng } from './rng.js';
 
 const BG = new THREE.Color(0x2a3038);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -38,7 +41,7 @@ const room = new THREE.GridHelper(6, 30, 0x88939f, 0x4a525c);
 room.visible = false;
 scene.add(room);
 
-const { group: patient, eyes, setCover, headNode, pivot, setYaw } = buildPatient();
+const { group: patient, eyes, setCover, headNode, pivot, setYaw, setLids, lidRadius } = buildPatient();
 scene.add(patient);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -52,6 +55,9 @@ const canvas = renderer.domElement;
 const target = createGazeTarget(patient, camera, canvas, controls);
 const headCtl = createHeadControl({ patient, headNode, pivot, setYaw, camera, canvas, controls, renderer });
 const replay = createReplay();
+// Display only (not in the engine or trace): blinks, lid movement, microsaccade jitter.
+const lids = createLids(makeRng(Date.now()));
+const jitter = createJitter(makeRng(Date.now() + 1));
 const tracePanel = createTracePanel();
 tracePanel.mesh.position.set(-0.32, -0.1, 0.22);   // headset: left of the patient, facing the examiner
 tracePanel.mesh.rotation.y = 0.5;
@@ -182,12 +188,19 @@ function updateEyes(dt, yaw) {
   }
   exam.s.jump = false;
   lastFinger = finger; prevYaw = yaw; prev = now;
-  showEyes(a);
-  return a;
+  // What is drawn = engine angles + jitter, with the lids.
+  const j = jitter.step(dt), lid = lids.step(dt, a.right.v, a.left.v, lidRadius);
+  const shown = {
+    right: { ...a.right, h: a.right.h + j.h, v: a.right.v + j.v, lid: lid.right },
+    left: { ...a.left, h: a.left.h + j.h, v: a.left.v + j.v, lid: lid.left },
+  };
+  showEyes(shown);
+  return shown;
 }
 function showEyes(a) {
   eyes.right.setAngles(a.right.h, a.right.v, a.right.t);
   eyes.left.setAngles(a.left.h, a.left.v, a.left.t);
+  setLids(a.right.lid, a.left.lid);
 }
 
 let lastTime = null, clock = 0, frames = 0, last = performance.now();

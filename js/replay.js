@@ -2,10 +2,10 @@
 const KEEP = 5, SPEED = 0.25;
 
 export function createReplay() {
-  const buf = [];        // { t, yaw, right: {h,v,t}, left: {h,v,t} }
+  const buf = [];        // { t, yaw, right: {h,v,t,lid}, left: {h,v,t,lid} }
   let play = null;
   const lerp = (a, b, k) => a + (b - a) * k;
-  const mix = (a, b, k) => ({ h: lerp(a.h, b.h, k), v: lerp(a.v, b.v, k), t: lerp(a.t, b.t, k) });
+  const mix = (a, b, k) => Object.fromEntries(Object.keys(a).map((key) => [key, lerp(a[key], b[key], k)]));
 
   return {
     record(t, yaw, eyes) {
