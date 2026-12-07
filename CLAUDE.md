@@ -19,7 +19,9 @@ Project: HINTS nystagmus exam simulator for browser (Android Chrome, Windows lap
 - `index.html`, `css/style.css` — page and buttons.
 - `js/main.js` — scene, browser camera, render loop.
 - `js/xr.js`, `js/xr-panel.js` — Enter VR / Passthrough / Exit, patient placement, in-headset menu.
-- `js/patient.js` — assembles head + eyes; head turns about the ear-canal axis. `js/head.js` — PLACEHOLDER head (replace in Phase 4).
+- `js/patient.js` — assembles face + eyes; head turns about the ear-canal axis. `js/head.js` — placeholder head (shown only until / unless the face model loads).
+- `js/face-model.js` — loads `assets/head/head.glb` (MakeHuman CC0 face). `js/face-deform.js` — lid + head-turn movement of its vertices (pure).
+- `tools/build_head.py` + `tools/README.md` — rebuilds head.glb with Blender/MPFB (run by hand, not part of the app).
 - `js/eye.js`, `js/eye-textures.js` — our own eyeballs (sclera vessels, iris crypts + naevus, cornea).
 - `js/anatomy.js` — eye sizes (from SPEC §8). `js/eye-angles.js` — angle convention.
 - `js/oculomotor.js` — eye-movement numbers (from SPEC §8). `js/saccade.js` — main sequence + shape.
@@ -27,7 +29,7 @@ Project: HINTS nystagmus exam simulator for browser (Android Chrome, Windows lap
 - `js/exam-state.js` — shared exam state. `js/exam-panel.js` — browser panel. `js/gaze-target.js` — red fingertip target.
 - `js/head-motion.js` — impulse shapes + impulse quality check (pure). `js/head-control.js` — turning the head (drag, practice buttons, Quest grip).
 - `js/loupe.js` — eye loupe (2 head-fixed cameras; browser inset + headset panel). `js/loupe-geom.js` — loupe zoom maths (pure).
-- `js/lids.js` — upper lid follows gaze + blinks (pure). `js/jitter.js` — microsaccade jitter (pure, display only). `js/lid-mesh.js` — PLACEHOLDER moving upper lids.
+- `js/lids.js` — upper lid follows gaze + blinks (pure). `js/jitter.js` — microsaccade jitter (pure, display only). `js/lid-mesh.js` — placeholder lids (fallback) + lid sphere radius.
 - `js/replay.js` — 5 s slow-motion replay (pure). `js/vhit-trace.js` — vHIT trace drawing (browser canvas + headset panel).
 - `tests/*.test.js` — Node tests (`npm test`); `tests/sim.js` — test helper.
 

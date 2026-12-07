@@ -1,6 +1,6 @@
 # PROGRESS
 
-## Current phase: 4 (Realistic face) — loupe, lids, blinks, jitter done; face model blocked (Sketchfab token rejected); device tests (Phases 1–4)
+## Current phase: 4 (Realistic face) — done in code (face model, lids, blinks, loupe); waiting for device tests (Phases 1–4), then Phase 5
 
 ## Done
 ### Session 1 (2026-12-07) — Phase 1 skeleton
@@ -37,13 +37,22 @@
 - Replay records the shown eyes (with jitter) and the lids, so blinks replay too.
 - Tests: 32 pass (6 new). Checked in headless Chrome (files served from disk; local server blocked): no errors; lids follow up/down gaze; blinks seen.
 
+### Session 6 (2026-12-07) — Phase 4 part 3: realistic face (MakeHuman)
+- Owner has no Sketchfab account, so the Sketchfab head was dropped. Owner chose a MakeHuman head instead (CC0, no account) and a middle-aged man; download approved after the licence was shown. Environment now also allows files.makehumancommunity.org.
+- `tools/build_head.py` (Blender `bpy` 5.3 + MPFB 2.0.18, run by hand; steps in `tools/README.md`) builds `assets/head/head.glb`: 15,412 triangles (skin 9,028, hair 3,344, shirt 2,480, lashes 368, brows 192), 2.2 MB (skin texture 2048 px JPEG). Eyes widened to IPD 63 mm (SPEC §8); MakeHuman eyes removed (they are ~30 mm, too big); orbit pulled in to fit our 24 mm eyes; lids reshaped so the rest margins match `lids.js` (upper 18.1° = MRD1 4.15 mm, lower −28.5° vs −28.9° target); upper lid kept 0.1 mm outside the corneal apex so it never cuts the cornea in blinks; lashes shortened (display choice).
+- Head-turn axis = midpoint of the model's two ear canals (found on the mesh: 19 mm below and 85 mm behind the eye centres) — SPEC §8 Medendorp 1998.
+- `js/face-model.js` loads the GLB (placeholder head stays if it fails); `js/face-deform.js` (pure, 6 new tests) turns lid vertices about each eye's left-right axis and blends the head turn into the neck (head 1, upper/mid/lower neck 0.75/0.5/0.25 — display choice); lid normals are rebuilt each frame (otherwise a dark hollow appeared above the lid in down gaze).
+- GLTFLoader + 2 helpers copied from three 0.187.0 into `lib/addons/loaders|utils`.
+- Tests: 38 pass. Checked in headless Chrome: no errors; face, loupe ×2–×6, up/down/side gaze, blink, cover card and impulse all render.
+
 ## Next
-1. Get the face model: either the owner fixes the Sketchfab token (Sketchfab → Settings → Password & API → "API token", saved for host api.sketchfab.com with prefix "Token"), or the owner downloads "glTF" from the model page and uploads the zip to the repo (GitHub "Add files via upload"; file limit 25 MB).
-2. Then: copy GLTFLoader from three 0.187.0 into `lib/addons`; shrink head texture to 2048 px; hide the model's eyes, fit our eyes into its sockets; move the model's own upper-lid vertices with the lid angles from `lids.js`; neck stays still, head turns about the ear-canal axis; credit in CREDITS.md.
-3. Owner: confirm the down-gaze ramp (extra 1 mm reached at 30° down — S). Optional numbers to find: lower-lid movement in down gaze (lower lid is fixed now).
-4. Owner: test Phases 1–4 on phone and Quest 3 (checklist below).
+1. Owner: test Phases 1–4 on phone and Quest 3 (checklist below) — the new face is the main thing to look at (also fps on Quest; the face adds a 2.2 MB download).
+2. Owner numbers needed (lids): lower-lid movement in down gaze — now more visible: with the lower lid fixed, 30° down gaze nearly closes the eye. Also confirm the down-gaze ramp (extra 1 mm reached at 30° down — S).
+3. Then Phase 5 (cases and flow).
 
 ## Device checklist
+- Phone (Phase 4 face): page loads; after 1–3 s the simple head becomes a realistic middle-aged man in a blue shirt. Loupe ×3: real lids around our eyes; blinks close fully; Up: lid rises; Down: lid follows down (eye nearly closed — known). Impulse → Pt R: head turns, neck bends smoothly, shirt stays still.
+- Quest 3 (Phase 4 face): same in VR and passthrough; fps ~72; grip the head near the ears and turn it.
 - Phone (Phase 4 lids): Loupe ×3. Lids blink about every 3–4 s (both together, full closure). Look at Up: lid rises with the eye. Down: lid drops and covers most of the eye. Replay ×¼ shows blinks slowly. Very close look: eyes make tiny jumps about once a second.
 - Quest 3 (Phase 4 lids): same in the headset and loupe panel; fps stays ~72.
 - Phone (Phase 4): Loupe → ×4: inset at top right shows both eyes large (left half = patient's right eye). Impulse → Pt R: eyes stay in the inset and you see the catch-up jump. Cover Pt L eye: the left half shows the grey card. ×2 shows more face; ×6 only the iris area.
@@ -55,7 +64,7 @@
 
 ## Problems / notes
 - XR and the new panel could not be tested in the build sandbox (no headset; starting a local web server for a test browser was blocked this session). All files pass a syntax check and the Node tests. Needs real-device test.
-- Placeholder head sizes, lids are visual only (Phase 4).
+- Lids and face movement are visual only (not in the engine, trace or gains).
 - Corneal thickness ignored (approved).
 - SPEC §8 main sequence (Baloh 1975) gives slower small saccades than Hopf 2018 measured (5°: 150 vs 213°/s; 15° and 30° match well). Check in Phase 6.
 - Simplifications: vergence changes instantly; with Frenzel the patient still turns the eyes to the named gaze position (no pursuit); vertical component of neuritis nystagmus set to 0 (SPEC §7 says horizontal-torsional).
@@ -66,6 +75,6 @@
 - Quest grip (XR head grab) could not be tested here — needs the headset.
 - GitHub Pages: served from branch `ccr-ffc028cc-h200mo`.
 - Loupe in the headset (render-to-texture) could not be tested here — needs Quest 3.
-- Placeholder head: jagged streaks above each eye (edge of the enlarged eye opening). Goes away with the face model.
 - Microsaccade speed uses the Baloh main sequence extrapolated to 0.1–0.3° (gives ~50 ms jumps; real ones are faster). Check in Phase 6.
 - Lids simplifications: lower lid does not move; the eyes do not move during blinks; upward lid saccades are not made smaller (no number).
+- Face model: in 30° up gaze the eye opening looks a bit square at the corners (lid skin bunches under the brow). Hair edges are cut-out (no soft blending, for VR). Skin texture is one 2048 px map for the whole body, so the face skin is soft in the ×6 loupe (our eyes are sharp). The placeholder lids/head (`lid-mesh.js`, `head.js`) are only a fallback now.

@@ -1,4 +1,5 @@
-// The patient: placeholder head + our own eyes. The head turns on the neck (Phase 3).
+// The patient: face model (MakeHuman CC0, see face-model.js) + our own eyes. The head turns on the neck.
+// The simple placeholder head is shown until the model has loaded (and stays if loading fails).
 // Patient frame: origin midway between the eye centres, facing +Z, patient's right = -X.
 import * as THREE from 'three';
 import { IPD } from './anatomy.js';
@@ -6,6 +7,7 @@ import { buildHead } from './head.js';
 import { createEye } from './eye.js';
 import { makeScleraTexture } from './eye-textures.js';
 import { createLid, LID_R } from './lid-mesh.js';
+import { loadFace } from './face-model.js';
 
 export function buildPatient() {
   const group = new THREE.Group();
@@ -35,7 +37,8 @@ export function buildPatient() {
   lids.right.position.copy(right);
   lids.left.position.copy(left);
   inner.add(lids.right, lids.left);
-  const setLids = (r, l) => { lids.right.setAngle(r); lids.left.setAngle(l); };
+  let face = null;
+  const setLids = (r, l) => { lids.right.setAngle(r); lids.left.setAngle(l); face?.update(r, l); };
 
   // Occluder card for the cover test, held just in front of the covered eye.
   const cardGeo = new THREE.PlaneGeometry(0.045, 0.055);
@@ -48,6 +51,18 @@ export function buildPatient() {
   }
   const setCover = (c) => { cards.right.visible = c === 'right'; cards.left.visible = c === 'left'; };
   // yaw in degrees, + = head turned to the patient's right (nose toward -X).
-  const setYaw = (deg) => { headNode.rotation.y = (-deg * Math.PI) / 180; };
+  const setYaw = (deg) => { headNode.rotation.y = (-deg * Math.PI) / 180; face?.setYaw(deg); };
+
+  // Swap in the face model when it arrives: it turns itself (vertex weights), so it is not under headNode.
+  loadFace().then((f) => {
+    face = f;
+    inner.remove(head, lids.right, lids.left);
+    group.remove(body);
+    group.add(f.group);
+    pivot.copy(f.pivot);                          // same Vector3 object the head control uses
+    headNode.position.copy(pivot);
+    inner.position.copy(pivot).negate();
+    f.setYaw((-headNode.rotation.y * 180) / Math.PI);
+  }).catch((e) => console.warn('Face model not loaded; using the placeholder head.', e));
   return { group, eyes, setCover, headNode, pivot, setYaw, setLids, lidRadius: LID_R };
 }
