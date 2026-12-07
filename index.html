@@ -34,14 +34,16 @@
       <div class="row hide-small">Size <input type="range" id="h-amp"> <span id="h-amp-v"></span>° · Speed <input type="range" id="h-vel"> <span id="h-vel-v"></span>°/s</div>
       <div class="row"><button id="p-replay">Replay ×¼</button>
         <label><input type="checkbox" id="p-trace"> vHIT trace</label>
-        <label class="hide-small"><input type="checkbox" id="h-hold" checked> Drag head</label></div>
+        <label class="hide-small"><input type="checkbox" id="h-hold" checked> Drag head</label>
+        <label>Loupe <select id="p-loupe"><option value="0">off</option><option value="2">×2</option><option value="3">×3</option><option value="4">×4</option><option value="5">×5</option><option value="6">×6</option></select></label></div>
       <div id="h-feedback"></div>
       <details class="hide-small"><summary>Show answer</summary><div id="p-answer"></div></details>
       <small class="hide-small">Drag the red dot to move the target. Drag or flick the head to turn it. Pt R = patient's right.</small>
     </div>
+    <div id="loupe" hidden><span>Pt R eye</span><span class="zoom"></span><span>Pt L eye</span></div>
     <canvas id="trace" width="480" height="224" hidden></canvas>
     <div id="fps"></div>
-    <div id="version">Phase 3 · v0.3.0</div>
+    <div id="version">Phase 4 · v0.4.0</div>
   </div>
   <script>
     addEventListener('error', (e) => {

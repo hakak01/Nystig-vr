@@ -26,6 +26,7 @@ Project: HINTS nystagmus exam simulator for browser (Android Chrome, Windows lap
 - `js/eye-engine.js` — the eye engine (pure logic). `js/eye-profiles.js` — patient types, sampled per run. `js/rng.js` — seeded random.
 - `js/exam-state.js` — shared exam state. `js/exam-panel.js` — browser panel. `js/gaze-target.js` — red fingertip target.
 - `js/head-motion.js` — impulse shapes + impulse quality check (pure). `js/head-control.js` — turning the head (drag, practice buttons, Quest grip).
+- `js/loupe.js` — eye loupe (2 head-fixed cameras; browser inset + headset panel). `js/loupe-geom.js` — loupe zoom maths (pure).
 - `js/replay.js` — 5 s slow-motion replay (pure). `js/vhit-trace.js` — vHIT trace drawing (browser canvas + headset panel).
 - `tests/*.test.js` — Node tests (`npm test`); `tests/sim.js` — test helper.
 

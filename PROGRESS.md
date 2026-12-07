@@ -1,6 +1,6 @@
 # PROGRESS
 
-## Current phase: 3 (Head control) — code done, waiting for owner's device tests (Phase 1 + 2 + 3)
+## Current phase: 4 (Realistic face) — loupe done; waiting for owner: head-model choice + lid/blink/jitter numbers; device tests (Phases 1–4)
 
 ## Done
 ### Session 1 (2026-12-07) — Phase 1 skeleton
@@ -22,12 +22,27 @@
 - Tests: 25 passing (10 new: healthy gain ≈1, VOR delay, neuritis low gain + overt saccade only toward the lesion, Anson trend, Weber acceleration trend + slow turns normal, covert saccades, gain ranges, impulse shape, practice script, quality check).
 - Checked in headless Chrome (desktop + Pixel 7 size): no errors; practice impulse measures 180°/s 15°; neuritis trace shows low gain + overt saccade.
 
+### Session 4 (2026-12-07) — Phase 4 part 1: eye loupe + proposals
+- Eye loupe (SPEC §4, ×2–×6): two head-fixed cameras, one 0.25 m in front of each eye (like video-Frenzel goggles; the eyes stay in view during head impulses). ×N = N times life size on the headset panel (each half 0.15 m wide shows 0.15/N m of face). Browser: inset top right (trace moves below it); panel "Loupe" select. Quest: panel above the patient's head; menu row "Loupe" / "Zoom". The cover card is seen in the loupe (it blocks the covered eye, as in real life).
+- Test added for the loupe zoom maths (26 tests pass). Checked in headless Chrome (desktop + Pixel 7): no errors.
+- New cloud environment "nystig-vr" (owner approved) lets sessions read Sketchfab / Fab / MakeHuman / Blender pages.
+- Head models researched (nothing downloaded) and lid/blink/jitter numbers found — both sent to the owner for a decision (see Next).
+
 ## Next
-1. Owner: test Phases 1–3 on the Android phone and Quest 3 (checklist below) and report.
-2. Fix anything found.
-3. Phase 4 (realistic face): propose 2–3 CC0/CC-BY head models (licence, file size, triangles) BEFORE downloading; then lids that follow vertical gaze, blinks, fixation jitter, eye loupe. Numbers for blinks/jitter/lids are not in §8 yet — ask.
+1. Owner decides: (a) head model — 1 Antipov "Female Head Textured" (CC BY 4.0, 44,156 tris), 2 Lee Perry-Smith scan (CC BY 3.0, 8,842 tris, eyes not separate), 3 MakeHuman build (CC0). (b) approve lid/blink/jitter numbers (list below). Sketchfab download needs the owner's Sketchfab login or API token.
+2. After approval: add numbers to SPEC §8 first; then the model (texture ≤2048 px, CREDITS.md), procedural lids (move the model's own lid vertices with vertical gaze + blinks), microsaccade jitter (display only, not in the engine/trace).
+3. Owner: test Phases 1–4 on phone and Quest 3 (checklist below).
+
+Numbers proposed (not yet in §8, NOT to be used until approved):
+- Upper lid follows vertical eye position 1:1, lid saccade starts ~5 ms after the eye (Becker & Fuchs 1988, J Neurophysiol 60:1227). Upward lid saccades "often smaller" — no number.
+- Lid position in primary gaze: MRD1 4.1–4.2 mm, vertical fissure 10.6 mm, horizontal 32.8 mm (Eze 2013, Med Princ Pract 22:75, n = 500). Down gaze: MRD1 falls a further 1.0 mm (Stoller & Meyer 1994, Ophthalmology 101:1604).
+- Blink rate 17/min at rest, 26/min talking (Bentivoglio 1997, Mov Disord 12:1028, n = 150).
+- Blink shape: closing ~100 ms, opening ~220 ms, total ~320 ms; many spontaneous blinks incomplete (Nakamura 2008, Nippon Ganka Gakkai Zasshi 112:1059, n = 11).
+- Microsaccades ~1 per second (Engbert 2006, Prog Brain Res 154:177). Size: no number found yet — asked owner (suggested start 0.1–0.3°, S).
 
 ## Device checklist
+- Phone (Phase 4): Loupe → ×4: inset at top right shows both eyes large (left half = patient's right eye). Impulse → Pt R: eyes stay in the inset and you see the catch-up jump. Cover Pt L eye: the left half shows the grey card. ×2 shows more face; ×6 only the iris area.
+- Quest 3 (Phase 4): menu "Loupe: ON" shows a panel above the patient's head; "Zoom" cycles ×2–×6; fps stays ~72.
 - Phone: page loads; panel at bottom left (▾ shrinks it). Neuritis: eyes beat one way in every gaze; stronger with Frenzel. Central GEN: beats change direction with Pt R / Pt L gaze. Healthy: still eyes at 30°. Cover buttons show a grey card; with Skew "large" the uncovered eye makes a small vertical jump. Drag the red dot: eyes follow smoothly. "Enter VR" greyed out.
 - Quest 3: Enter VR and Passthrough; patient looks at your face; hold right trigger -> red fingertip, patient follows it; menu buttons work; fps ~72.
 - Phone (Phase 3): Side = right, tick "vHIT trace". Tap "Impulse → Pt R": eyes lag, then one big jump back to you ~0.2 s later; trace shows low gain (red) + a spike. "→ Pt L": eyes stay on you, gain ≈1 (green). Flick the head with a finger: feedback line shows speed/size. Slide Speed to 80 → "too slow" and a smaller jump. "Replay ×¼" shows the last 5 s slowly. Untick "Drag head" to rotate/zoom the camera again.
@@ -45,3 +60,4 @@
 - Phone: with "Drag head" on, a finger that starts on the head turns the head, so pinch-zoom must start off the head (or untick the box).
 - Quest grip (XR head grab) could not be tested here — needs the headset.
 - GitHub Pages: served from branch `ccr-ffc028cc-h200mo`.
+- Loupe in the headset (render-to-texture) could not be tested here — needs Quest 3.

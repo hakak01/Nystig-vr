@@ -7,6 +7,7 @@ const GRID = [
   [{ id: 'frenzel', color: '#3d6b3d' }, { id: 'cover', color: '#3d6b3d' }],
   [{ id: 'kind', color: '#5a4a7a' }, { id: 'new', color: '#5a4a7a' }],
   [{ id: 'replay', color: '#7a5a2a' }, { id: 'trace', color: '#7a5a2a' }],
+  [{ id: 'loupe', color: '#2a6a72' }, { id: 'zoom', color: '#2a6a72' }],
 ];
 const W = 512, ROW = 112, H = ROW * (GRID.length + 1);
 

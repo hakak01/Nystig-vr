@@ -11,6 +11,8 @@ import { createHeadControl } from './head-control.js';
 import { createReplay } from './replay.js';
 import { drawTrace, createTracePanel } from './vhit-trace.js';
 import { checkImpulse, REPORT_MIN_VEL } from './head-motion.js';
+import { createLoupe } from './loupe.js';
+import { nextZoom } from './loupe-geom.js';
 
 const BG = new THREE.Color(0x2a3038);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -54,6 +56,7 @@ const tracePanel = createTracePanel();
 tracePanel.mesh.position.set(-0.32, -0.1, 0.22);   // headset: left of the patient, facing the examiner
 tracePanel.mesh.rotation.y = 0.5;
 patient.add(tracePanel.mesh);
+const loupe = createLoupe({ renderer, scene, eyes, patient, background: BG });
 const traceCanvas = document.getElementById('trace');
 const traceCtx = traceCanvas.getContext('2d');
 
@@ -77,6 +80,8 @@ const xr = setupXR({
     if (id === 'new') exam.newPatient();
     if (id === 'replay') toggleReplay();
     if (id === 'trace') exam.setTrace(!exam.s.trace);
+    if (id === 'loupe') exam.setLoupe({ loupe: !exam.s.loupe });
+    if (id === 'zoom') exam.setLoupe({ zoom: nextZoom(exam.s.zoom) });
   },
 });
 
@@ -96,6 +101,7 @@ function syncLabels() {
     cover: 'Cover: ' + { none: 'none', right: 'pt R', left: 'pt L' }[s.cover],
     kind: SHORT[s.kind], new: 'New patient',
     replay: replay.playing ? 'Stop replay' : 'Replay ×¼', trace: 'Trace: ' + (s.trace ? 'ON' : 'off'),
+    loupe: 'Loupe: ' + (s.loupe ? 'ON' : 'off'), zoom: 'Zoom ×' + s.zoom,
   });
   ui.replayLabel(replay.playing);
 }
@@ -105,6 +111,7 @@ function syncTrace() {
 }
 exam.onChange((s) => {
   setCover(s.cover);
+  loupe.set({ on: s.loupe, zoom: s.zoom });
   target.tip.visible = s.look !== 'examiner';
   if (s.look !== 'examiner') target.preset(s.look);
   syncLabels();
@@ -205,7 +212,10 @@ renderer.setAnimationLoop((time, frame) => {
     if (xr.mode === 'browser') drawTrace(traceCtx, traceCanvas.width, traceCanvas.height, imps);
     else tracePanel.draw(imps);
   }
+  loupe.render(xr.mode !== 'browser');
   renderer.render(scene, camera);
+  const inset = loupe.renderInset();
+  traceCanvas.style.top = (inset ? inset.top + inset.h + 8 : 70) + 'px';
   frames++;
   const now = performance.now();
   if (now - last >= 1000) {

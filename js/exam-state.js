@@ -9,7 +9,7 @@ const COVERS = ['none', 'right', 'left'];
 export function createExam() {
   const s = {
     kind: 'neuritis', side: 'random', skew: 'none', covert: 'off', trace: false,
-    frenzel: false, cover: 'none', look: 'examiner',
+    frenzel: false, cover: 'none', look: 'examiner', loupe: false, zoom: 4,
     profile: null, engine: null, jump: true,
   };
   const listeners = [];
@@ -33,9 +33,10 @@ export function createExam() {
   }
   function look(where) { s.look = where; s.jump = true; changed(); }
   function setTrace(on) { s.trace = on; changed(); }
+  function setLoupe(v) { Object.assign(s, v); changed(); }
 
   return {
-    s, newPatient, setViewing, look, setTrace,
+    s, newPatient, setViewing, look, setTrace, setLoupe,
     onChange: (f) => listeners.push(f),
     cycleCover: () => setViewing({ cover: COVERS[(COVERS.indexOf(s.cover) + 1) % COVERS.length] }),
     cycleKind: () => newPatient({ kind: KINDS[(KINDS.indexOf(s.kind) + 1) % KINDS.length] }),

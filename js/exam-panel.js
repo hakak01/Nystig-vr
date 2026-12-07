@@ -28,6 +28,7 @@ export function setupExamPanel(exam, act) {
   $('h-hold').onchange = (e) => act.hold(e.target.checked);
   $('p-replay').onclick = act.replay;
   $('p-trace').onchange = (e) => exam.setTrace(e.target.checked);
+  $('p-loupe').onchange = (e) => exam.setLoupe(+e.target.value ? { loupe: true, zoom: +e.target.value } : { loupe: false });
   $('p-frenzel').onchange = (e) => exam.setViewing({ frenzel: e.target.checked });
   for (const b of document.querySelectorAll('[data-look]')) b.onclick = () => exam.look(b.dataset.look);
   for (const b of document.querySelectorAll('[data-cover]')) b.onclick = () => exam.setViewing({ cover: b.dataset.cover });
@@ -37,6 +38,7 @@ export function setupExamPanel(exam, act) {
     kind.value = s.kind;
     $('p-frenzel').checked = s.frenzel;
     $('p-trace').checked = s.trace;
+    $('p-loupe').value = s.loupe ? String(s.zoom) : '0';
     $('p-covert').value = s.covert;
     for (const b of document.querySelectorAll('[data-look]')) b.classList.toggle('on', b.dataset.look === s.look);
     for (const b of document.querySelectorAll('[data-cover]')) b.classList.toggle('on', b.dataset.cover === s.cover);
