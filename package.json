@@ -1,0 +1,9 @@
+{
+  "name": "nystig-vr",
+  "private": true,
+  "type": "module",
+  "description": "HINTS nystagmus exam simulator (browser, Quest 3 VR and passthrough)",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -123,6 +123,12 @@ Each eye has a horizontal, vertical and torsional angle, updated every frame. Th
 | HINTS accuracy | Any central sign → 100% sensitivity, 96% specificity for stroke | Kattah 2009 | V |
 | Grade 3 truncal ataxia | Seen only in stroke in this series | Carmona 2016 | V |
 | Display | ≥30 fps shows jerk nystagmus; target ≥60 fps, plus slow-motion replay | Telemedicine review (PMC7884977) | V |
+| Eyeball diameter | 24 mm | Bekerman 2014 | S |
+| Cornea white-to-white (visible iris) | 11.7 mm | Rüfer 2005 | S |
+| Corneal front radius | 7.8 mm | Le Grand schematic eye (Atchison & Smith 2000) | S |
+| Anterior chamber depth (iris plane behind corneal apex; corneal thickness ignored) | 3.05 mm | Le Grand schematic eye (Atchison & Smith 2000) | S |
+| Pupil diameter, room light | 3.5 mm | Winn 1994 | S |
+| Interpupillary distance | 63 mm | Dodgson 2004 | S |
 
 ## 9. Case rules from guidelines
 - **GRACE-3** (Edlow 2023):
@@ -156,7 +162,10 @@ Each eye has a horizontal, vertical and torsional angle, updated every frame. Th
 
 ## 13. References
 - Anson ER et al. Front Neurol 2016;7:113 — compensatory saccades and VOR gain (PMC4919329)
+- Atchison DA, Smith G. Optics of the Human Eye. Butterworth-Heinemann, 2000 — Le Grand schematic eye
 - Baloh RW et al. Neurology 1975;25:1065 — saccade main sequence
+- Bekerman I et al. J Ophthalmol 2014;2014:503645 — variations in eyeball diameters of healthy adults
+- Dodgson NA. Proc SPIE 2004;5291:36–46 — variation and extrema of human interpupillary distance
 - Carmona S et al. Front Neurol 2016 — HINTS and truncal ataxia (PMC4976483)
 - Charlery-Adèle A et al. Sci Rep 2023 — HIT training in a VR mannequin (doi:10.1038/s41598-023-29801-8)
 - Edlow JA et al. GRACE-3. Acad Emerg Med 2023;30:442–486 (doi:10.1111/acem.14728)
@@ -173,8 +182,10 @@ Each eye has a horizontal, vertical and torsional angle, updated every frame. Th
 - Leigh RJ, Zee DS. The Neurology of Eye Movements, 5th ed. Oxford University Press, 2015
 - MacDougall HG et al. Neurology 2009;73:1134–41 — vHIT diagnostic accuracy
 - MacDougall HG et al. PLoS One 2013;8:e61488 — vHIT of vertical canals
+- Rüfer F et al. Cornea 2005;24:259–61 — white-to-white corneal diameter in healthy adults
 - Strupp M et al. J Vestib Res 2022 — Bárány AUVP/vestibular neuritis criteria (doi:10.3233/VES-220201)
 - Telemedicine vestibular exam review — frame rate and nystagmus (PMC7884977)
 - Weber KP et al. Neurology 2008;70:454–63 — HIT in unilateral vestibular loss
+- Winn B et al. Invest Ophthalmol Vis Sci 1994;35:1132–7 — light-adapted pupil size in normal subjects
 - Zhang X et al. Front Neurosci 2023;17:1243720 — spontaneous nystagmus SPV in neuritis
 - **Version 2 (BPPV):** Bhattacharyya N et al. Otolaryngol Head Neck Surg 2017 (AAO-HNS BPPV guideline); von Brevern M et al. J Vestib Res 2015 (Bárány BPPV criteria); Della Santina CC et al. JARO 2005 (canal orientation, PMC2504595); Bhandari A et al. Front Neurol 2021 (3D BPPV simulation)

@@ -1,0 +1,1 @@
+three.js 0.187.0 (npm), copied unchanged from build/ and examples/jsm/controls/

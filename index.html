@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Nystagmus Exam Simulator (HINTS)</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="overlay">
+    <div id="bar">
+      <button id="btn-vr" disabled>Enter VR</button>
+      <button id="btn-ar" disabled>Enter Passthrough</button>
+      <button id="btn-exit" disabled>Exit XR</button>
+      <button id="btn-replace" hidden>Re-place patient</button>
+      <span id="status"></span>
+    </div>
+    <div id="eye-panel">
+      <label><input type="checkbox" id="follow" checked> Eyes follow camera</label>
+      <label>Horizontal <input type="range" id="h" min="-40" max="40" value="0"><span>0°</span></label>
+      <label>Vertical <input type="range" id="v" min="-30" max="30" value="0"><span>0°</span></label>
+      <label>Torsion <input type="range" id="t" min="-20" max="20" value="0"><span>0°</span></label>
+      <small>Test sliders only (Phase 1). + = patient's right / up / top of iris to right ear.</small>
+    </div>
+    <div id="fps"></div>
+    <div id="version">Phase 1 · v0.1.0</div>
+  </div>
+  <script>
+    addEventListener('error', (e) => {
+      document.getElementById('status').textContent = 'Error: ' + e.message;
+    });
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
