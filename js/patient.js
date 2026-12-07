@@ -21,5 +21,16 @@ export function buildPatient() {
   eyes.right.position.copy(right);
   eyes.left.position.copy(left);
   group.add(eyes.right, eyes.left);
-  return { group, eyes };
+
+  // Occluder card for the cover test, held just in front of the covered eye.
+  const cardGeo = new THREE.PlaneGeometry(0.045, 0.055);
+  const cardMat = new THREE.MeshStandardMaterial({ color: 0x30343a, side: THREE.DoubleSide });
+  const cards = { right: new THREE.Mesh(cardGeo, cardMat), left: new THREE.Mesh(cardGeo, cardMat) };
+  for (const k of ['right', 'left']) {
+    cards[k].position.set(eyes[k].position.x, 0, 0.045);
+    cards[k].visible = false;
+    group.add(cards[k]);
+  }
+  const setCover = (c) => { cards.right.visible = c === 'right'; cards.left.visible = c === 'left'; };
+  return { group, eyes, setCover };
 }

@@ -22,7 +22,10 @@ Project: HINTS nystagmus exam simulator for browser (Android Chrome, Windows lap
 - `js/patient.js` — assembles head + eyes. `js/head.js` — PLACEHOLDER head (replace in Phase 4).
 - `js/eye.js`, `js/eye-textures.js` — our own eyeballs (sclera vessels, iris crypts + naevus, cornea).
 - `js/anatomy.js` — eye sizes (from SPEC §8). `js/eye-angles.js` — angle convention.
-- `tests/*.test.js` — Node tests (`npm test`).
+- `js/oculomotor.js` — eye-movement numbers (from SPEC §8). `js/saccade.js` — main sequence + shape.
+- `js/eye-engine.js` — the eye engine (pure logic). `js/eye-profiles.js` — patient types, sampled per run. `js/rng.js` — seeded random.
+- `js/exam-state.js` — shared exam state. `js/exam-panel.js` — browser panel. `js/gaze-target.js` — red fingertip target.
+- `tests/*.test.js` — Node tests (`npm test`); `tests/sim.js` — test helper.
 
 ## Conventions
 - Units: metres and degrees. Patient faces +Z, +Y up, patient's right = −X; origin = midway between eye centres.

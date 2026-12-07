@@ -4,6 +4,9 @@ import { OrbitControls } from 'three/addons/OrbitControls.js';
 import { buildPatient } from './patient.js';
 import { setupXR } from './xr.js';
 import { fickAnglesTo } from './eye-angles.js';
+import { createExam } from './exam-state.js';
+import { createGazeTarget } from './gaze-target.js';
+import { setupExamPanel } from './exam-panel.js';
 
 const BG = new THREE.Color(0x2a3038);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -29,7 +32,7 @@ const room = new THREE.GridHelper(6, 30, 0x88939f, 0x4a525c);
 room.visible = false;
 scene.add(room);
 
-const { group: patient, eyes } = buildPatient();
+const { group: patient, eyes, setCover } = buildPatient();
 scene.add(patient);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -38,6 +41,9 @@ controls.minDistance = 0.06;
 controls.maxDistance = 2;
 controls.enableDamping = true;
 
+const exam = createExam();
+const target = createGazeTarget(patient, camera, renderer.domElement, controls);
+
 const xr = setupXR({
   renderer, scene, patient,
   onModeChange: (mode) => {
@@ -45,44 +51,68 @@ const xr = setupXR({
     room.visible = mode === 'vr';
     controls.enabled = mode === 'browser';
   },
+  onPanel: (id) => {
+    if (id === 'frenzel') exam.setViewing({ frenzel: !exam.s.frenzel });
+    if (id === 'cover') exam.cycleCover();
+    if (id === 'kind') exam.cycleKind();
+    if (id === 'new') exam.newPatient();
+  },
 });
 
-// Phase 1 eye test controls: follow the camera, or set angles by hand.
-const ui = { follow: document.getElementById('follow') };
-for (const k of ['h', 'v', 't']) {
-  ui[k] = document.getElementById(k);
-  ui[k].oninput = () => { ui[k].nextElementSibling.textContent = ui[k].value + '°'; };
-}
+const SHORT = { healthy: 'Healthy', neuritis: 'Neuritis', gen: 'Central GEN' };
+exam.onChange((s) => {
+  setCover(s.cover);
+  target.tip.visible = s.look !== 'examiner';
+  if (s.look !== 'examiner') target.preset(s.look);
+  xr.setLabels({
+    exit: 'Exit XR', replace: 'Re-place',
+    frenzel: 'Frenzel: ' + (s.frenzel ? 'ON' : 'off'),
+    cover: 'Cover: ' + { none: 'none', right: 'pt R', left: 'pt L' }[s.cover],
+    kind: SHORT[s.kind], new: 'New patient',
+  });
+});
+setupExamPanel(exam);
+exam.newPatient();
 
-const camPos = new THREE.Vector3(), local = new THREE.Vector3();
-function updateEyes() {
-  const cam = renderer.xr.isPresenting ? renderer.xr.getCamera() : camera;
-  cam.getWorldPosition(camPos);
-  for (const eye of [eyes.right, eyes.left]) {
-    if (ui.follow.checked) {
-      local.copy(camPos);
-      eye.parent.worldToLocal(local).sub(eye.position);
-      const a = fickAnglesTo(local.x, local.y, local.z);
-      eye.setAngles(a.h, a.v, +ui.t.value);
-    } else {
-      eye.setAngles(+ui.h.value, +ui.v.value, +ui.t.value);
-    }
-  }
+// Each frame: where should each eye aim? Then step the eye engine.
+const aim = new THREE.Vector3(), local = new THREE.Vector3();
+function eyeTarget(eye) {
+  local.copy(aim);
+  eye.parent.worldToLocal(local).sub(eye.position);
+  return fickAnglesTo(local.x, local.y, local.z);
 }
+function updateEyes(dt) {
+  const cam = renderer.xr.isPresenting ? renderer.xr.getCamera() : camera;
+  const finger = !!xr.fingertip(aim);
+  if (!finger) {
+    if (exam.s.look !== 'examiner' && target.tip.visible) target.tip.getWorldPosition(aim);
+    else cam.getWorldPosition(aim);
+  }
+  const e = exam.s.engine;
+  e.setTarget(eyeTarget(eyes.right), eyeTarget(eyes.left), { jump: exam.s.jump || finger !== lastFinger });
+  exam.s.jump = false;
+  lastFinger = finger;
+  const a = e.step(dt);
+  eyes.right.setAngles(a.right.h, a.right.v, a.right.t);
+  eyes.left.setAngles(a.left.h, a.left.v, a.left.t);
+}
+let lastFinger = false, lastTime = null;
 
 const fpsEl = document.getElementById('fps');
 let frames = 0, last = performance.now();
 renderer.setAnimationLoop((time, frame) => {
+  const dt = lastTime === null ? 0 : Math.min(0.05, (time - lastTime) / 1000);
+  lastTime = time;
   xr.update(frame);
   if (xr.mode === 'browser') controls.update();
-  updateEyes();
+  updateEyes(dt);
   renderer.render(scene, camera);
   frames++;
   const now = performance.now();
   if (now - last >= 1000) {
     const fps = Math.round((frames * 1000) / (now - last));
     fpsEl.textContent = fps + ' fps';
-    if (xr.mode !== 'browser') xr.showInfo(fps + ' fps');
+    if (xr.mode !== 'browser') xr.showInfo(fps + ' fps · R trigger = finger');
     frames = 0; last = now;
   }
 });

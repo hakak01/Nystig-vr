@@ -5,7 +5,7 @@ import { createXRPanel } from './xr-panel.js';
 const PLACE_DIST = 0.7; // metres in front of the examiner (layout choice, not medical)
 const $ = (id) => document.getElementById(id);
 
-export function setupXR({ renderer, scene, patient, onModeChange }) {
+export function setupXR({ renderer, scene, patient, onModeChange, onPanel }) {
   const state = { mode: 'browser', place: false };
   const btn = { vr: $('btn-vr'), ar: $('btn-ar'), exit: $('btn-exit'), replace: $('btn-replace') };
   const status = $('status');
@@ -69,20 +69,39 @@ export function setupXR({ renderer, scene, patient, onModeChange }) {
   btn.replace.onclick = () => { state.place = true; };
 
   // Controller rays + trigger ("select") on the floating panel.
+  // Right trigger held away from the panel = fingertip gaze target (SPEC §5).
   const ray = new THREE.Raycaster();
+  let finger = null;
+  const tipGeo = new THREE.SphereGeometry(0.007, 16, 12);
+  const tipMat = new THREE.MeshStandardMaterial({ color: 0xd83a3a, emissive: 0x501010 });
   const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]);
   for (let i = 0; i < 2; i++) {
     const ctrl = renderer.xr.getController(i);
     const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xffffff }));
     line.scale.z = 1.5;
     ctrl.add(line);
-    ctrl.addEventListener('select', () => {
+    const tip = new THREE.Mesh(tipGeo, tipMat);
+    tip.position.z = -0.06;
+    tip.visible = false;
+    ctrl.add(tip);
+    ctrl.addEventListener('connected', (e) => { ctrl.userData.hand = e.data.handedness; });
+    ctrl.addEventListener('disconnected', () => { tip.visible = false; if (finger === tip) finger = null; });
+    const panelHit = () => {
       ray.setFromXRController(ctrl);
-      const hit = ray.intersectObject(panel.mesh)[0];
+      return panel.mesh.visible ? ray.intersectObject(panel.mesh)[0] : undefined;
+    };
+    ctrl.addEventListener('selectstart', () => {
+      if (ctrl.userData.hand !== 'right' || panelHit()) return;
+      tip.visible = true; finger = tip;
+    });
+    ctrl.addEventListener('selectend', () => { tip.visible = false; if (finger === tip) finger = null; });
+    ctrl.addEventListener('select', () => {
+      const hit = panelHit();
       if (!hit) return;
       const id = panel.pick(hit.uv);
       if (id === 'exit') exit();
-      if (id === 'replace') state.place = true;
+      else if (id === 'replace') state.place = true;
+      else if (id) onPanel?.(id);
     });
     scene.add(ctrl);
   }
@@ -103,5 +122,12 @@ export function setupXR({ renderer, scene, patient, onModeChange }) {
     state.place = false;
   }
 
-  return { update, showInfo: (text) => panel.draw(text), get mode() { return state.mode; } };
+  return {
+    update,
+    showInfo: (text) => panel.draw(text),
+    setLabels: (l) => panel.setLabels(l),
+    // World position of the fingertip while the right trigger is held, else null.
+    fingertip: (out) => (finger ? finger.getWorldPosition(out) : null),
+    get mode() { return state.mode; },
+  };
 }

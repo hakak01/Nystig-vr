@@ -18,15 +18,22 @@
       <button id="btn-replace" hidden>Re-place patient</button>
       <span id="status"></span>
     </div>
-    <div id="eye-panel">
-      <label><input type="checkbox" id="follow" checked> Eyes follow camera</label>
-      <label>Horizontal <input type="range" id="h" min="-40" max="40" value="0"><span>0°</span></label>
-      <label>Vertical <input type="range" id="v" min="-30" max="30" value="0"><span>0°</span></label>
-      <label>Torsion <input type="range" id="t" min="-20" max="20" value="0"><span>0°</span></label>
-      <small>Test sliders only (Phase 1). + = patient's right / up / top of iris to right ear.</small>
+    <div id="exam-panel">
+      <div class="row"><b>Patient</b> <select id="p-kind"></select>
+        <button id="p-hide" title="Show / hide panel">▾</button></div>
+      <div class="row hide-small">Side <select id="p-side"><option value="random">random</option>
+        <option value="right">right</option><option value="left">left</option></select>
+        Skew <select id="p-skew"><option value="none">none</option>
+        <option value="peripheral">small</option><option value="central">large</option></select>
+        <button id="p-new">New patient</button></div>
+      <div class="row">Look at <button data-look="examiner">Me</button><button data-look="centre">Ctr</button><button data-look="right">Pt R</button><button data-look="left">Pt L</button><button data-look="up">Up</button><button data-look="down">Down</button></div>
+      <div class="row">Cover <button data-cover="right">Pt R eye</button><button data-cover="left">Pt L eye</button><button data-cover="none">Off</button>
+        <label><input type="checkbox" id="p-frenzel"> Frenzel</label></div>
+      <details class="hide-small"><summary>Show answer</summary><div id="p-answer"></div></details>
+      <small class="hide-small">Drag the red dot to move the target. Pt R = patient's right.</small>
     </div>
     <div id="fps"></div>
-    <div id="version">Phase 1 · v0.1.0</div>
+    <div id="version">Phase 2 · v0.2.0</div>
   </div>
   <script>
     addEventListener('error', (e) => {

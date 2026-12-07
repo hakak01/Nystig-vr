@@ -7,10 +7,14 @@ canvas { display: block; touch-action: none; }
 #bar button:disabled { background: #555c66; color: #aab; }
 #btn-exit:not(:disabled) { background: #b3261e; }
 #status { font-size: 14px; color: #ffcf6e; }
-#eye-panel { position: absolute; left: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 4px;
-  background: rgba(0,0,0,0.45); padding: 8px 10px; border-radius: 8px; font-size: 13px; max-width: 290px; }
-#eye-panel input[type=range] { width: 130px; vertical-align: middle; }
-#eye-panel span { display: inline-block; width: 36px; text-align: right; }
+#overlay select, #overlay summary { pointer-events: auto; }
+#exam-panel { pointer-events: auto; position: absolute; left: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 5px;
+  background: rgba(0,0,0,0.5); padding: 8px; border-radius: 8px; font-size: 13px; max-width: min(340px, 92vw); }
+#exam-panel button { font-size: 13px; padding: 5px 7px; margin: 1px; border: 0; border-radius: 6px; background: #46505c; color: #fff; }
+#exam-panel button.on { background: #2f6fb0; }
+#exam-panel select { font-size: 13px; }
+#exam-panel.small .hide-small { display: none; }
+#p-answer { color: #ffe9a8; padding-top: 4px; }
 #fps, #version { position: absolute; right: 10px; font-size: 12px; color: #9aa; }
 #fps { bottom: 28px; }
 #version { bottom: 10px; }

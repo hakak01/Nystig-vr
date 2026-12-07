@@ -117,6 +117,15 @@ Each eye has a horizontal, vertical and torsional angle, updated every frame. Th
 | Weak nystagmus in the dark in healthy people | Allowed, very slow | Front Neurol 2023 | V (speed S) |
 | Compensation | Nystagmus weakens over days | Front Neurol 2023 | V |
 | Saccade peak velocity | 500 × (1 − e^(−amplitude/14)) °/s | Baloh 1975 model | S |
+| Saccade latency (start delay) | 200 ms; sample 180–250 ms per run | Leigh & Zee 2015, ch. 3 | S |
+| Saccade shape | Smooth S-curve (minimum-jerk); mean speed = 0.53 × peak speed | Inchingolo 1987 (mean/peak 0.5–0.6) | V |
+| Re-fixation trigger | Saccade when the target is ≥0.5° away from where the eye aims | Foveola ~1° wide (anatomy); no direct study | S |
+| Smooth pursuit | Eye speed = 0.9 × target speed, up to 100°/s (capped above); start delay 100 ms | Meyer 1985 (gain, limit); Carl & Gellman 1987 (delay) | V |
+| Nystagmus beat size | Quick phase when the eye has drifted 2° from the aim point; sample 1.5–3° per case | No study found; check against NOVEL videos | S |
+| Torsion in neuritis nystagmus | Torsional SPV = 0.5 × horizontal SPV; torsion is NOT reduced by fixation | Fetter & Dichgans 1996 (axis); Leigh & Zee 2015 | S |
+| Alexander's law strength | SPV changes 0.1°/s per degree of horizontal gaze; sample 0.05–0.15 per run. Peripheral nystagmus weakens toward the slow phase but does not reverse (stays direction-fixed) | Robinson 1984 (mechanism); Hegemann 2007; Strupp 2022 (direction-fixed) | S |
+| Healthy end-point nystagmus (numbers) | Starts at 35–40° horizontal gaze (sample per run); beats 0.5–1° at ~1 Hz (so SPV ≈ 0.5–1°/s) | Abel 1978; Eizenman 1990 | V (size) / S (onset) |
+| Eye movement range | 44° right and left, 28° up, 47° down | Lee 2019 (n = 261) | V |
 | Skew prevalence | 24% of neuritis, 29% of strokes (video-measured) | Korda 2021 | V |
 | Skew seen at bedside | Clinical cut-off 3°: sensitivity 15%, specificity 98% | Korda 2021 | V |
 | Skew size | Central 1–4°, peripheral 0.5–1° | — | S |
@@ -140,6 +149,7 @@ Each eye has a horizontal, vertical and torsional angle, updated every frame. Th
 - **Kattah 2009:** a normal HIT, direction-changing nystagmus, or skew = central.
 - **Bárány AUVP criteria** (Strupp 2022): no pronounced skew and no gaze-evoked nystagmus in neuritis.
 - **Bárány nystagmus definitions** (Eggers 2019): terms and the reference videos.
+- **Brandt & Dieterich 1994:** in a peripheral (or lower brainstem) lesion the eye on the lesion side is the lower one (ocular tilt reaction toward the lesion).
 
 ## 10. Accuracy safeguards
 - **Automatic tests (Node, no browser):** run every case through the engine and check it against sections 7–9. Run them before every commit; a failing test means no commit.
@@ -161,6 +171,16 @@ Each eye has a horizontal, vertical and torsional angle, updated every frame. Th
 - Start every new session with: *"Read CLAUDE.md, PROGRESS.md and SPEC.md, then continue with the next step."*
 
 ## 13. References
+- Abel LA et al. Invest Ophthalmol Vis Sci 1978;17:539–44 — end-point nystagmus (PMID 659075)
+- Brandt T, Dieterich M. Ann Neurol 1994;36:337–47 — vestibular syndromes in the roll plane (ocular tilt reaction)
+- Carl JR, Gellman RS. J Neurophysiol 1987;57:1446–63 — human smooth pursuit latency (doi:10.1152/jn.1987.57.5.1446)
+- Eizenman M et al. Vision Res 1990;30:863–77 — end-point nystagmus and ocular drift (doi:10.1016/0042-6989(90)90055-p)
+- Fetter M, Dichgans J. Brain 1996;119:755–63 — vestibular neuritis spares the inferior division (doi:10.1093/brain/119.3.755)
+- Hopf S et al. PLoS One 2018 — age-dependent normative data of reflexive saccades (for the Phase 6 main-sequence check)
+- Inchingolo P et al. In: Eye Movements: From Physiology to Cognition. Elsevier, 1987 — peak/mean velocity of saccades
+- Lee WJ et al. Eye 2019;33:1145–51 — eye movement range by age and gaze direction (doi:10.1038/s41433-019-0376-4)
+- Meyer CH, Lasker AG, Robinson DA. Vision Res 1985;25:561–3 — upper limit of smooth pursuit velocity (doi:10.1016/0042-6989(85)90160-9)
+- Robinson DA et al. Ann Neurol 1984;16:714–22 — Alexander's law: behaviour and origin (doi:10.1002/ana.410160614)
 - Anson ER et al. Front Neurol 2016;7:113 — compensatory saccades and VOR gain (PMC4919329)
 - Atchison DA, Smith G. Optics of the Human Eye. Butterworth-Heinemann, 2000 — Le Grand schematic eye
 - Baloh RW et al. Neurology 1975;25:1065 — saccade main sequence
@@ -173,7 +193,7 @@ Each eye has a horizontal, vertical and torsional angle, updated every frame. Th
 - Halmagyi GM et al. Front Neurol 2017;8:258 — the video head impulse test (PMC5465266)
 - Heuberger M et al. PLoS One 2014 — covert quick eye movements during HIT (doi:10.1371/journal.pone.0093086)
 - Jacobson GP et al. J Am Acad Audiol 2008;19:630–8 — Alexander's law revisited
-- JARO 2008 — Alexander's law in acute vestibular tone asymmetry (doi:10.1007/s10162-007-0095-6)
+- Hegemann S, Straumann D, Bockisch C. JARO 2007;8:551–61 — Alexander's law in acute vestibular tone asymmetry (doi:10.1007/s10162-007-0095-6; cited above as "JARO 2008")
 - Exp Brain Res 2013 — gaze-holding integrator time constants (doc.rero.ch/record/313176)
 - J Neurol 2015 — gaze holding in healthy people and cerebellar disease (doc.rero.ch/record/333076)
 - Front Neurol 2023 — nystagmus in unilateral vestibular loss (doi:10.3389/fneur.2023.1327735)
