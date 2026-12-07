@@ -1,6 +1,6 @@
 // Eye-engine settings for the Phase 2 test panel (full cases come in Phase 5).
 // Every run samples values inside the SPEC §8 ranges (SPEC §6 rule 8).
-import { SACCADE, NYSTAGMUS, GAZE_HOLDING, SKEW } from './oculomotor.js';
+import { SACCADE, NYSTAGMUS, GAZE_HOLDING, SKEW, VOR } from './oculomotor.js';
 
 export const PROFILES = {
   healthy: 'Healthy',
@@ -8,8 +8,9 @@ export const PROFILES = {
   gen: 'Central gaze-evoked nystagmus',
 };
 
-// kind: 'healthy' | 'neuritis' | 'gen'; side = lesion side; skew: 'none' | 'peripheral' | 'central'
-export function makeProfile(kind, rng, { side = rng.side(), skew = 'none' } = {}) {
+// kind: 'healthy' | 'neuritis' | 'gen'; side = lesion side; skew: 'none' | 'peripheral' | 'central';
+// covert: covert catch-up saccades on lesion-side impulses (optional case setting).
+export function makeProfile(kind, rng, { side = rng.side(), skew = 'none', covert = false } = {}) {
   const endBeat = rng.pick(GAZE_HOLDING.endPointBeat);
   const p = {
     kind, side,
@@ -38,5 +39,8 @@ export function makeProfile(kind, rng, { side = rng.side(), skew = 'none' } = {}
   } else if (skew === 'central') {
     p.skew = (rng() < 0.5 ? 1 : -1) * rng.pick(SKEW.central);
   }
+  // VOR: equal gains in health and central GEN; low gain toward the lesion in neuritis (Weber 2008).
+  p.vor = { normal: rng.pick(VOR.normalGain), lesion: null, side, delay: VOR.delay, covert: false };
+  if (kind === 'neuritis') Object.assign(p.vor, { lesion: rng.pick(VOR.lesionGain), covert });
   return p;
 }

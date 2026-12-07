@@ -38,3 +38,22 @@ export const SKEW = {
 
 export const RANGE = { right: 44, left: 44, up: 28, down: 47 }; // °   [Lee 2019]
 export const GAZE_TEST_DEG = 30;                                 // °   [S]
+
+export const VOR = {
+  normalGain: [0.9, 1.05],      // equal both sides                       [Weber 2008, range S]
+  abnormalGain: 0.7,            // below this = abnormal (trace colour)   [Heuberger 2014; MacDougall 2009]
+  lesionGain: [0.2, 0.6],       // at the reference acceleration below    [S]
+  accRef: 4000,                 // °/s² where the sampled lesion gain applies [S]
+  accSlope: 0.1,                // gain lost per doubling of head accel.  [Weber 2008]
+  delay: 0.012,                 // s                                      [Della Santina 2002]
+  covertLatency: [0.04, 0.13],  // s after impulse onset (83.5 ± 47.8 ms) [Anson 2016]
+  covertRate: 0.7,              // share of lesion-side impulses          [Weber 2008, S]
+};
+
+export const IMPULSE = {
+  onsetVel: 20,                 // °/s head speed = impulse onset         [Anson 2016]
+  minPeakVel: 100,              // °/s quality check: slower = warning    [SPEC §5/§8]
+  maxAmp: 20,                   // ° quality check: bigger = warning      [SPEC §5/§8]
+  amp: [10, 20], ampDefault: 15,        // ° practice buttons             [SPEC §8, S]
+  vel: [50, 250], velDefault: 180,      // °/s practice buttons           [Anson 2016, S]
+};

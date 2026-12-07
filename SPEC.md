@@ -138,6 +138,14 @@ Each eye has a horizontal, vertical and torsional angle, updated every frame. Th
 | Anterior chamber depth (iris plane behind corneal apex; corneal thickness ignored) | 3.05 mm | Le Grand schematic eye (Atchison & Smith 2000) | S |
 | Pupil diameter, room light | 3.5 mm | Winn 1994 | S |
 | Interpupillary distance | 63 mm | Dodgson 2004 | S |
+| VOR delay | 12 ms after the head starts to move (passive impulse); same delay used on both sides | Della Santina 2002 | V (healthy) / S (lesion side) |
+| Lesion-side gain vs head acceleration | Falls ~0.1 for every doubling of peak head acceleration (neuritis 0.59 at 750°/s² → 0.29 at 6000°/s²). The sampled lesion gain applies at 4000°/s²; never above the normal-side gain. Normal gain is the same at all accelerations | Weber 2008 | V (slope) / S (4000°/s² anchor) |
+| Covert saccades (optional case setting) | Start 40–130 ms after impulse onset (mean 83.5 ± 47.8 ms); in 70% of lesion-side impulses; size = gaze error at that moment | Anson 2016 (Front Aging Neurosci); Weber 2008 ("up to about 70%") | V (mean) / S (range, rate) |
+| Overt catch-up saccade timing (check only) | Comes from the saccade latency above; measured 303 ± 75 ms after impulse onset | Anson 2016 (Front Aging Neurosci) | V |
+| Impulse onset (measurement) | Head speed >20°/s | Anson 2016 (Front Aging Neurosci) | V |
+| vHIT gain calculation | Area under eye-speed curve ÷ area under head-speed curve, from impulse onset until head speed returns to zero | MacDougall 2013; Anson 2016 | V |
+| Head yaw axis | Vertical axis through the point midway between the ear canals | Medendorp 1998 | V |
+| Practice impulse (buttons) | Bell-shaped (minimum-jerk) speed curve; default 15° at 180°/s peak (peak acceleration ≈3500°/s²); sliders 10–20° and 50–250°/s | Head-impulse rows above; Anson 2016 (15–20°, 150–200°/s) | S |
 
 ## 9. Case rules from guidelines
 - **GRACE-3** (Edlow 2023):
@@ -181,7 +189,9 @@ Each eye has a horizontal, vertical and torsional angle, updated every frame. Th
 - Lee WJ et al. Eye 2019;33:1145–51 — eye movement range by age and gaze direction (doi:10.1038/s41433-019-0376-4)
 - Meyer CH, Lasker AG, Robinson DA. Vision Res 1985;25:561–3 — upper limit of smooth pursuit velocity (doi:10.1016/0042-6989(85)90160-9)
 - Robinson DA et al. Ann Neurol 1984;16:714–22 — Alexander's law: behaviour and origin (doi:10.1002/ana.410160614)
-- Anson ER et al. Front Neurol 2016;7:113 — compensatory saccades and VOR gain (PMC4919329)
+- Anson ER et al. Front Aging Neurosci 2016;8:150 — VOR gain and compensatory saccades in healthy older adults (doi:10.3389/fnagi.2016.00150, PMC4919329). Cited as "Anson 2016"
+- Della Santina CC et al. Arch Otolaryngol Head Neck Surg 2002;128:1044–54 — head thrust vs autorotation; VOR delay 12 ± 1 ms passive (doi:10.1001/archotol.128.9.1044)
+- Medendorp WP et al. J Neurophysiol 1998;79:2025–39 — head rotation axes; yaw axis near the midpoint between the ear canals (doi:10.1152/jn.1998.79.4.2025)
 - Atchison DA, Smith G. Optics of the Human Eye. Butterworth-Heinemann, 2000 — Le Grand schematic eye
 - Baloh RW et al. Neurology 1975;25:1065 — saccade main sequence
 - Bekerman I et al. J Ophthalmol 2014;2014:503645 — variations in eyeball diameters of healthy adults
@@ -205,7 +215,7 @@ Each eye has a horizontal, vertical and torsional angle, updated every frame. Th
 - Rüfer F et al. Cornea 2005;24:259–61 — white-to-white corneal diameter in healthy adults
 - Strupp M et al. J Vestib Res 2022 — Bárány AUVP/vestibular neuritis criteria (doi:10.3233/VES-220201)
 - Telemedicine vestibular exam review — frame rate and nystagmus (PMC7884977)
-- Weber KP et al. Neurology 2008;70:454–63 — HIT in unilateral vestibular loss
+- Weber KP et al. Neurology 2008;70:454–63 — HIT in unilateral vestibular loss; gain vs acceleration; covert saccades (doi:10.1212/01.wnl.0000299117.48935.2e)
 - Winn B et al. Invest Ophthalmol Vis Sci 1994;35:1132–7 — light-adapted pupil size in normal subjects
 - Zhang X et al. Front Neurosci 2023;17:1243720 — spontaneous nystagmus SPV in neuritis
 - **Version 2 (BPPV):** Bhattacharyya N et al. Otolaryngol Head Neck Surg 2017 (AAO-HNS BPPV guideline); von Brevern M et al. J Vestib Res 2015 (Bárány BPPV criteria); Della Santina CC et al. JARO 2005 (canal orientation, PMC2504595); Bhandari A et al. Front Neurol 2021 (3D BPPV simulation)

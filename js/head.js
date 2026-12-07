@@ -92,6 +92,7 @@ function carveSockets(geo, eyes) {
 }
 
 // eyeCentres: Vector3 positions in the patient frame (origin = between the eyes).
+// Returns { head, body, pivot }: head turns about `pivot`; body (neck, shoulders) stays still.
 export function buildHead(eyeCentres) {
   const group = new THREE.Group();
   const ex = Math.abs(eyeCentres[0].x);
@@ -116,7 +117,15 @@ export function buildHead(eyeCentres) {
   squircle(hairGeo, [HALF.x + 0.004, HALF.y + 0.006, HALF.z + 0.005], centre).computeVertexNormals();
   add(hairGeo, new THREE.MeshStandardMaterial({ color: 0x2b1d14, roughness: 0.9 }), 0, 0, 0);
 
-  add(new THREE.CylinderGeometry(0.05, 0.056, 0.14, 32), SKIN, 0, -0.15, centre.z - 0.01); // neck
-  add(ball, new THREE.MeshStandardMaterial({ color: 0x7c9cbe, roughness: 0.8 }), 0, -0.27, centre.z - 0.02, [0.2, 0.09, 0.11]); // shoulders (gown)
-  return group;
+  // Neck and shoulders do not turn with the head.
+  const head = group;
+  const body = new THREE.Group();
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.056, 0.14, 32), SKIN);
+  neck.position.set(0, -0.15, centre.z - 0.01);
+  const gown = new THREE.Mesh(ball, new THREE.MeshStandardMaterial({ color: 0x7c9cbe, roughness: 0.8 }));
+  gown.position.set(0, -0.27, centre.z - 0.02); gown.scale.set(0.2, 0.09, 0.11);
+  body.add(neck, gown);
+  // Head yaw axis: vertical line through the midpoint between the ear canals (Medendorp 1998).
+  const pivot = new THREE.Vector3(0, -0.012, centre.z + 0.004);
+  return { head, body, pivot };
 }

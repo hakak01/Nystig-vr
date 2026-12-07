@@ -26,14 +26,22 @@
         Skew <select id="p-skew"><option value="none">none</option>
         <option value="peripheral">small</option><option value="central">large</option></select>
         <button id="p-new">New patient</button></div>
+      <div class="row hide-small">Covert saccades <select id="p-covert"><option value="off">off</option><option value="on">on</option></select></div>
       <div class="row">Look at <button data-look="examiner">Me</button><button data-look="centre">Ctr</button><button data-look="right">Pt R</button><button data-look="left">Pt L</button><button data-look="up">Up</button><button data-look="down">Down</button></div>
       <div class="row">Cover <button data-cover="right">Pt R eye</button><button data-cover="left">Pt L eye</button><button data-cover="none">Off</button>
         <label><input type="checkbox" id="p-frenzel"> Frenzel</label></div>
+      <div class="row">Head <button data-imp="1">Impulse → Pt R</button><button data-imp="-1">→ Pt L</button><button id="h-centre">Centre</button></div>
+      <div class="row hide-small">Size <input type="range" id="h-amp"> <span id="h-amp-v"></span>° · Speed <input type="range" id="h-vel"> <span id="h-vel-v"></span>°/s</div>
+      <div class="row"><button id="p-replay">Replay ×¼</button>
+        <label><input type="checkbox" id="p-trace"> vHIT trace</label>
+        <label class="hide-small"><input type="checkbox" id="h-hold" checked> Drag head</label></div>
+      <div id="h-feedback"></div>
       <details class="hide-small"><summary>Show answer</summary><div id="p-answer"></div></details>
-      <small class="hide-small">Drag the red dot to move the target. Pt R = patient's right.</small>
+      <small class="hide-small">Drag the red dot to move the target. Drag or flick the head to turn it. Pt R = patient's right.</small>
     </div>
+    <canvas id="trace" width="480" height="224" hidden></canvas>
     <div id="fps"></div>
-    <div id="version">Phase 2 · v0.2.0</div>
+    <div id="version">Phase 3 · v0.3.0</div>
   </div>
   <script>
     addEventListener('error', (e) => {

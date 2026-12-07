@@ -19,17 +19,20 @@ Project: HINTS nystagmus exam simulator for browser (Android Chrome, Windows lap
 - `index.html`, `css/style.css` — page and buttons.
 - `js/main.js` — scene, browser camera, render loop.
 - `js/xr.js`, `js/xr-panel.js` — Enter VR / Passthrough / Exit, patient placement, in-headset menu.
-- `js/patient.js` — assembles head + eyes. `js/head.js` — PLACEHOLDER head (replace in Phase 4).
+- `js/patient.js` — assembles head + eyes; head turns about the ear-canal axis. `js/head.js` — PLACEHOLDER head (replace in Phase 4).
 - `js/eye.js`, `js/eye-textures.js` — our own eyeballs (sclera vessels, iris crypts + naevus, cornea).
 - `js/anatomy.js` — eye sizes (from SPEC §8). `js/eye-angles.js` — angle convention.
 - `js/oculomotor.js` — eye-movement numbers (from SPEC §8). `js/saccade.js` — main sequence + shape.
 - `js/eye-engine.js` — the eye engine (pure logic). `js/eye-profiles.js` — patient types, sampled per run. `js/rng.js` — seeded random.
 - `js/exam-state.js` — shared exam state. `js/exam-panel.js` — browser panel. `js/gaze-target.js` — red fingertip target.
+- `js/head-motion.js` — impulse shapes + impulse quality check (pure). `js/head-control.js` — turning the head (drag, practice buttons, Quest grip).
+- `js/replay.js` — 5 s slow-motion replay (pure). `js/vhit-trace.js` — vHIT trace drawing (browser canvas + headset panel).
 - `tests/*.test.js` — Node tests (`npm test`); `tests/sim.js` — test helper.
 
 ## Conventions
 - Units: metres and degrees. Patient faces +Z, +Y up, patient's right = −X; origin = midway between eye centres.
 - Eye angles: h > 0 = patient's right, v > 0 = up, t > 0 = top of iris toward patient's right ear.
+- Head yaw: + = head turned to the patient's right. Engine input per step: `{ yaw, shift }` (shift = target movement in eye angles caused by the head = perfect VOR).
 
 ## Session routine (SPEC §12)
 - Start: *"Read CLAUDE.md, PROGRESS.md and SPEC.md, then continue with the next step."*

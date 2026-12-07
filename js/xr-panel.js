@@ -6,6 +6,7 @@ const GRID = [
   [{ id: 'exit', color: '#b3261e' }, { id: 'replace', color: '#2f5d8a' }],
   [{ id: 'frenzel', color: '#3d6b3d' }, { id: 'cover', color: '#3d6b3d' }],
   [{ id: 'kind', color: '#5a4a7a' }, { id: 'new', color: '#5a4a7a' }],
+  [{ id: 'replay', color: '#7a5a2a' }, { id: 'trace', color: '#7a5a2a' }],
 ];
 const W = 512, ROW = 112, H = ROW * (GRID.length + 1);
 
@@ -29,7 +30,9 @@ export function createXRPanel() {
       g.fillStyle = '#fff'; g.font = 'bold 30px sans-serif';
       g.fillText(labels[b.id] ?? b.id, 131 + i * 250, 2 + r * ROW + ROW / 2);
     }));
-    g.font = '26px sans-serif'; g.fillStyle = '#dde';
+    let size = 26;                        // shrink long info lines to fit
+    do { g.font = `${size}px sans-serif`; size -= 2; } while (size > 14 && g.measureText(info).width > W - 16);
+    g.fillStyle = '#dde';
     g.fillText(info, W / 2, H - ROW / 2);
     tex.needsUpdate = true;
   }

@@ -8,7 +8,7 @@ const COVERS = ['none', 'right', 'left'];
 
 export function createExam() {
   const s = {
-    kind: 'neuritis', side: 'random', skew: 'none',
+    kind: 'neuritis', side: 'random', skew: 'none', covert: 'off', trace: false,
     frenzel: false, cover: 'none', look: 'examiner',
     profile: null, engine: null, jump: true,
   };
@@ -18,8 +18,10 @@ export function createExam() {
   function newPatient(opts = {}) {
     Object.assign(s, opts);
     const rng = makeRng((Math.random() * 2 ** 32) >>> 0);
-    s.profile = makeProfile(s.kind, rng, { side: s.side === 'random' ? undefined : s.side, skew: s.skew });
-    s.engine = createEyeEngine(s.profile);
+    s.profile = makeProfile(s.kind, rng, {
+      side: s.side === 'random' ? undefined : s.side, skew: s.skew, covert: s.covert === 'on',
+    });
+    s.engine = createEyeEngine({ ...s.profile, rand: rng });
     s.engine.setViewing({ frenzel: s.frenzel, cover: s.cover });
     s.jump = true;
     changed();
@@ -30,9 +32,10 @@ export function createExam() {
     changed();
   }
   function look(where) { s.look = where; s.jump = true; changed(); }
+  function setTrace(on) { s.trace = on; changed(); }
 
   return {
-    s, newPatient, setViewing, look,
+    s, newPatient, setViewing, look, setTrace,
     onChange: (f) => listeners.push(f),
     cycleCover: () => setViewing({ cover: COVERS[(COVERS.indexOf(s.cover) + 1) % COVERS.length] }),
     cycleKind: () => newPatient({ kind: KINDS[(KINDS.indexOf(s.kind) + 1) % KINDS.length] }),
@@ -53,6 +56,12 @@ export function describe(p) {
   } else {
     lines.push(`Healthy. End-point nystagmus only beyond ${p.endPoint.onset.toFixed(0)}° gaze.`);
   }
+  const v = p.vor;
+  if (v.lesion != null) {
+    lines.push(`VOR gain ${v.normal.toFixed(2)} turning to the ${v.side === 'right' ? 'left' : 'right'}, `
+      + `${v.lesion.toFixed(2)} turning to the ${v.side.toUpperCase()} (fast impulse; higher if slow).`
+      + (v.covert ? ' Covert saccades on.' : ''));
+  } else lines.push(`VOR gain ${v.normal.toFixed(2)} both sides (normal).`);
   if (p.skew) lines.push(`Skew: ${p.skew > 0 ? 'RIGHT' : 'LEFT'} eye higher by ${Math.abs(p.skew).toFixed(1)}°.`);
   lines.push(`Saccade latency ${(p.latency * 1000).toFixed(0)} ms. Fixing eye: ${p.preferredEye}.`);
   return lines.join('<br>');

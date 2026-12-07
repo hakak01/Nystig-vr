@@ -1,4 +1,4 @@
-// The patient: placeholder head + our own eyes.
+// The patient: placeholder head + our own eyes. The head turns on the neck (Phase 3).
 // Patient frame: origin midway between the eye centres, facing +Z, patient's right = -X.
 import * as THREE from 'three';
 import { IPD } from './anatomy.js';
@@ -10,7 +10,15 @@ export function buildPatient() {
   const group = new THREE.Group();
   const right = new THREE.Vector3(-IPD / 2, 0, 0);
   const left = new THREE.Vector3(IPD / 2, 0, 0);
-  group.add(buildHead([right, left]));
+  const { head, body, pivot } = buildHead([right, left]);
+  // headNode sits on the yaw axis and turns; `inner` puts the patient frame back in place.
+  const headNode = new THREE.Group();
+  headNode.position.copy(pivot);
+  const inner = new THREE.Group();
+  inner.position.copy(pivot).negate();
+  headNode.add(inner);
+  inner.add(head);
+  group.add(body, headNode);
 
   const sclera = makeScleraTexture();
   // Iris naevus at different clock positions (examiner's view) in each eye.
@@ -20,7 +28,7 @@ export function buildPatient() {
   };
   eyes.right.position.copy(right);
   eyes.left.position.copy(left);
-  group.add(eyes.right, eyes.left);
+  inner.add(eyes.right, eyes.left);
 
   // Occluder card for the cover test, held just in front of the covered eye.
   const cardGeo = new THREE.PlaneGeometry(0.045, 0.055);
@@ -29,8 +37,10 @@ export function buildPatient() {
   for (const k of ['right', 'left']) {
     cards[k].position.set(eyes[k].position.x, 0, 0.045);
     cards[k].visible = false;
-    group.add(cards[k]);
+    inner.add(cards[k]);
   }
   const setCover = (c) => { cards.right.visible = c === 'right'; cards.left.visible = c === 'left'; };
-  return { group, eyes, setCover };
+  // yaw in degrees, + = head turned to the patient's right (nose toward -X).
+  const setYaw = (deg) => { headNode.rotation.y = (-deg * Math.PI) / 180; };
+  return { group, eyes, setCover, headNode, pivot, setYaw };
 }
